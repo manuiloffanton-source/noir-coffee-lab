@@ -18,7 +18,7 @@ export default function CreativeLabHomePage() {
           </div>
 
           <span className="text-[10.5px] font-medium uppercase tracking-[0.2em] text-espresso/75">
-            5 концепций · Edition 02
+            Финалисты 01 & 05 · Edition 02
           </span>
         </div>
       </header>
@@ -38,7 +38,7 @@ export default function CreativeLabHomePage() {
               </p>
             </div>
             <h1 className="font-serif text-[clamp(2.5rem,7vw,5rem)] font-normal leading-[0.98] tracking-[-0.025em] text-noir">
-              Пять сценариев{" "}
+              Два сценария{" "}
               <span className="italic text-espresso">
                 движения<span className="not-italic text-mocha">.</span>
               </span>
@@ -47,18 +47,18 @@ export default function CreativeLabHomePage() {
 
           <div className="lg:pb-2">
             <p className="max-w-[46ch] text-[15px] leading-[1.65] text-espresso/85">
-              Каждая демонстрация стартует с абсолютно идентичного утверждённого
-              первого экрана NOIR COFFEE Edition 02 и завершается единой картой
-              напитков. Все пять версий изолированы по коду и ресурсам, чтобы вы
-              могли честно сравнить эстетику, плавность и вес на desktop и
-              mobile.
+              Отобраны две финальные концепции — чистый кинематографичный
+              переход <strong>01 · Cinematic Expansion</strong> и журнальный
+              арт-дирекшн <strong>05 · Living Editorial</strong>. Обе версии
+              стартуют с идентичного первого экрана и завершаются единой картой
+              напитков.
             </p>
           </div>
         </section>
 
-        {/* Сетка 5 независимых концепций */}
-        <section aria-label="Каталог пяти концепций" className="mt-12 lg:mt-14">
-          <div className="grid grid-cols-1 gap-8 md:grid-cols-2 xl:grid-cols-3">
+        {/* Симметричная сетка из 2 финальных концепций */}
+        <section aria-label="Выбранные концепции" className="mt-12 lg:mt-14">
+          <div className="grid grid-cols-1 gap-8 md:grid-cols-2">
             {LAB_VARIANTS.map((variant) => (
               <article
                 key={variant.slug}
@@ -75,27 +75,23 @@ export default function CreativeLabHomePage() {
                       alt={`Превью концепции ${variant.index} — ${variant.title}`}
                       width={800}
                       height={500}
-                      loading={variant.index === "01" || variant.index === "02" ? "eager" : "lazy"}
+                      loading="eager"
                       decoding="async"
-                      className={`h-full w-full transition-transform duration-700 [transition-timing-function:var(--ease-noir)] group-hover:scale-[1.04] ${
-                        variant.slug === "zero-gravity"
-                          ? "bg-gradient-to-b from-ivory via-sand/55 to-espresso/15 object-contain p-5"
-                          : "object-cover"
-                      }`}
+                      className="h-full w-full object-cover transition-transform duration-700 [transition-timing-function:var(--ease-noir)] group-hover:scale-[1.04]"
                     />
                     <span className="absolute top-3.5 left-3.5 border border-espresso/15 bg-ivory/94 px-2.5 py-1 text-[10.5px] font-medium uppercase tracking-[0.22em] text-noir backdrop-blur-sm">
                       {variant.index}
                     </span>
                   </Link>
 
-                  <div className="p-6 lg:p-7">
+                  <div className="p-6 lg:p-8">
                     <p className="text-[10.5px] font-medium uppercase tracking-[0.2em] text-mocha-ink">
                       {variant.tagline}
                     </p>
-                    <h2 className="mt-2 font-serif text-[32px] font-normal leading-[1.06] tracking-[-0.02em] text-noir">
+                    <h2 className="mt-2 font-serif text-[34px] font-normal leading-[1.06] tracking-[-0.02em] text-noir">
                       {variant.title}
                     </h2>
-                    <p className="mt-3 text-[14px] leading-[1.6] text-espresso/85">
+                    <p className="mt-3 text-[14.5px] leading-[1.62] text-espresso/85">
                       {variant.description}
                     </p>
 
@@ -112,7 +108,7 @@ export default function CreativeLabHomePage() {
                     </div>
 
                     {/* Особенности анимации */}
-                    <ul className="mt-5 space-y-2 border-t border-espresso/10 pt-4 text-[13px] leading-[1.48] text-espresso/82">
+                    <ul className="mt-5 space-y-2 border-t border-espresso/10 pt-4 text-[13.5px] leading-[1.5] text-espresso/82">
                       {variant.motionFeatures.map((feature) => (
                         <li key={feature} className="flex items-start gap-2.5">
                           <span
@@ -158,10 +154,10 @@ export default function CreativeLabHomePage() {
                   </div>
                 </div>
 
-                <div className="border-t border-espresso/12 p-5 lg:px-7">
+                <div className="border-t border-espresso/12 p-5 lg:px-8">
                   <Link
                     href={variant.href}
-                    className="noir-cta group/btn inline-flex min-h-[48px] w-full items-center justify-between bg-noir px-5 text-[11px] font-medium uppercase tracking-[0.2em] text-ivory focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-espresso focus-visible:ring-offset-2 focus-visible:ring-offset-ivory"
+                    className="noir-cta group/btn inline-flex min-h-[50px] w-full items-center justify-between bg-noir px-6 text-[11px] font-medium uppercase tracking-[0.2em] text-ivory focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-espresso focus-visible:ring-offset-2 focus-visible:ring-offset-ivory"
                   >
                     <span>Открыть концепцию</span>
                     <svg
@@ -197,9 +193,8 @@ export default function CreativeLabHomePage() {
               Изоляция ресурсов
             </p>
             <p className="mt-2 text-[13.5px] leading-[1.6] text-espresso/82">
-              Каждый маршрут подключает свой модуль анимации динамически. При
-              открытии одной концепции код и медиа остальных четырёх не
-              загружаются.
+              Каждый маршрут подключает только свой модуль анимации. При
+              открытии одной концепции код и медиа второй не загружаются.
             </p>
           </div>
           <div>
@@ -217,7 +212,7 @@ export default function CreativeLabHomePage() {
             </p>
             <p className="mt-2 text-[13.5px] leading-[1.6] text-espresso/82">
               У каждого варианта самостоятельная мобильная адаптация с учётом
-              безопасных зон, сокращённой дистанции скролла и{" "}
+              безопасных зон, естественного скролла и{" "}
               <code className="text-[12px]">prefers-reduced-motion</code>.
             </p>
           </div>

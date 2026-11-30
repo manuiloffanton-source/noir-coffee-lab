@@ -114,7 +114,7 @@ export function DemoMenuSection({ currentSlug, menuRef }: DemoMenuSectionProps) 
 
             <p className="max-w-[38ch] text-[14.5px] leading-[1.64] text-espresso/82 lg:text-right">
               Свежая обжарка малых лотов, точная температура воды и спокойная
-              подача. Демонстрационный раздел меню для сравнения всех пяти
+              подача. Демонстрационный раздел меню для сравнения финальных
               переходов.
             </p>
           </div>
@@ -188,14 +188,14 @@ export function DemoMenuSection({ currentSlug, menuRef }: DemoMenuSectionProps) 
               className="noir-cta inline-flex min-h-[48px] items-center justify-center gap-3 self-start bg-noir px-6 text-[11px] font-medium uppercase tracking-[0.18em] text-ivory focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-espresso focus-visible:ring-offset-2 focus-visible:ring-offset-ivory lg:self-auto"
             >
               <span aria-hidden="true">←</span>
-              <span>Все 5 концепций Creative Lab</span>
+              <span>Вернуться в Creative Lab</span>
             </Link>
           </div>
 
-          {/* Быстрое переключение между всеми 5 версиями */}
+          {/* Быстрое переключение между финальными версиями 01 и 05 */}
           <nav
             aria-label="Переключение концепций лаборатории"
-            className="mt-8 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-5"
+            className="mt-8 grid grid-cols-1 gap-3 sm:grid-cols-2"
           >
             {LAB_VARIANTS.map((variant) => {
               const isCurrent = variant.slug === currentSlug;

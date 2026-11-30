@@ -30,11 +30,11 @@ export const metadata: Metadata = {
     template: "%s · noir. Creative Lab",
   },
   description:
-    "NOIR COFFEE Edition 02 — экспериментальная лаборатория из пяти независимых подходов к кинематографичным переходам при прокрутке.",
+    "NOIR COFFEE Edition 02 — две финальные концепции переходов при прокрутке: 01 Cinematic Expansion и 05 Living Editorial.",
   openGraph: {
     title: "noir. — Creative Motion Laboratory",
     description:
-      "Пять независимых концепций переходов при прокрутке на базе утверждённого первого экрана NOIR COFFEE Edition 02.",
+      "Две финальные концепции переходов при прокрутке на базе утверждённого первого экрана NOIR COFFEE Edition 02.",
     locale: "ru_RU",
     type: "website",
   },
