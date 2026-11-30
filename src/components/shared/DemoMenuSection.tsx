@@ -1,8 +1,9 @@
 "use client";
 
 import Link from "next/link";
+import { useEffect, useRef, useState } from "react";
 import { assetPath } from "@/lib/assetPath";
-import { LAB_VARIANTS } from "@/lib/variants";
+import { ARCHIVE_VARIANTS, FINALIST_VARIANTS } from "@/lib/variants";
 
 interface DrinkItem {
   id: string;
@@ -77,17 +78,54 @@ interface DemoMenuSectionProps {
 }
 
 /**
- * Единый демонстрационный раздел меню (#menu) и спокойный Footer для всех 5 вариантов.
- * Обеспечивает честное и одинаковое завершение каждой концепции + быструю навигацию по Lab.
+ * Единый демонстрационный раздел меню (#menu) и спокойный Footer для всех концепций.
+ * Изображения меню загружаются строго при приближении к секции (IntersectionObserver),
+ * чтобы не конкурировать с Hero LCP и не раздувать первоначальный вес страницы.
  */
 export function DemoMenuSection({ currentSlug, menuRef }: DemoMenuSectionProps) {
-  const currentMeta = LAB_VARIANTS.find((v) => v.slug === currentSlug);
+  const localSectionRef = useRef<HTMLElement | null>(null);
+  const [imagesReady, setImagesReady] = useState(false);
+
+  const isFinalist = FINALIST_VARIANTS.some((v) => v.slug === currentSlug);
+  const navVariants = isFinalist ? FINALIST_VARIANTS : ARCHIVE_VARIANTS;
+  const currentMeta = [...FINALIST_VARIANTS, ...ARCHIVE_VARIANTS].find(
+    (v) => v.slug === currentSlug
+  );
+
+  // Отложенная подгрузка 6 фото меню только при приближении пользователя к секции #menu
+  useEffect(() => {
+    const el = localSectionRef.current;
+    if (!el || typeof IntersectionObserver === "undefined") {
+      setImagesReady(true);
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          setImagesReady(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: "420px 0px" }
+    );
+
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  const assignSectionRef = (node: HTMLElement | null) => {
+    localSectionRef.current = node;
+    if (menuRef && "current" in menuRef) {
+      menuRef.current = node;
+    }
+  };
 
   return (
     <>
       <section
         id="menu"
-        ref={menuRef}
+        ref={assignSectionRef}
         aria-label="Демонстрационная карта напитков NOIR COFFEE"
         className="relative z-20 border-t border-espresso/12 bg-ivory px-5 py-20 sm:px-8 md:px-12 lg:px-14 lg:py-28 xl:px-20"
       >
@@ -114,8 +152,7 @@ export function DemoMenuSection({ currentSlug, menuRef }: DemoMenuSectionProps) 
 
             <p className="max-w-[38ch] text-[14.5px] leading-[1.64] text-espresso/82 lg:text-right">
               Свежая обжарка малых лотов, точная температура воды и спокойная
-              подача. Демонстрационный раздел меню для сравнения финальных
-              переходов.
+              подача. Единый раздел меню для объективного сравнения переходов.
             </p>
           </div>
 
@@ -126,15 +163,17 @@ export function DemoMenuSection({ currentSlug, menuRef }: DemoMenuSectionProps) 
                 className="group flex flex-col border-b border-espresso/12 pb-7"
               >
                 <div className="relative aspect-[4/3] w-full overflow-hidden border border-espresso/10 bg-sand/55">
-                  <img
-                    src={item.image}
-                    alt={item.name}
-                    width={640}
-                    height={480}
-                    loading="lazy"
-                    decoding="async"
-                    className="h-full w-full object-cover transition-transform duration-700 [transition-timing-function:var(--ease-noir)] group-hover:scale-[1.04]"
-                  />
+                  {imagesReady && (
+                    <img
+                      src={item.image}
+                      alt={item.name}
+                      width={640}
+                      height={480}
+                      loading="lazy"
+                      decoding="async"
+                      className="h-full w-full object-cover transition-transform duration-700 [transition-timing-function:var(--ease-noir)] group-hover:scale-[1.04]"
+                    />
+                  )}
                 </div>
 
                 <div className="mt-5 flex items-baseline justify-between gap-3">
@@ -164,7 +203,7 @@ export function DemoMenuSection({ currentSlug, menuRef }: DemoMenuSectionProps) 
         </div>
       </section>
 
-      {/* Спокойный Footer с возвратом на главную страницу лаборатории и переключением между 5 концепциями */}
+      {/* Спокойный Footer с возвратом в Creative Lab и переключением между версиями */}
       <footer
         id="find-us"
         aria-label="Подвал и навигация по лаборатории концепций"
@@ -176,7 +215,7 @@ export function DemoMenuSection({ currentSlug, menuRef }: DemoMenuSectionProps) 
               <p className="font-serif text-[32px] font-medium leading-none tracking-[-0.03em] text-noir">
                 noir<span className="text-mocha">.</span>
               </p>
-              <p className="mt-3 max-w-[44ch] text-[13.5px] leading-[1.6] text-espresso/78">
+              <p className="mt-3 max-w-[46ch] text-[13.5px] leading-[1.6] text-espresso/78">
                 {currentMeta
                   ? `Активная концепция: ${currentMeta.index} — ${currentMeta.title}. ${currentMeta.tagline}.`
                   : "NOIR COFFEE — Creative Motion Laboratory."}
@@ -188,16 +227,17 @@ export function DemoMenuSection({ currentSlug, menuRef }: DemoMenuSectionProps) 
               className="noir-cta inline-flex min-h-[48px] items-center justify-center gap-3 self-start bg-noir px-6 text-[11px] font-medium uppercase tracking-[0.18em] text-ivory focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-espresso focus-visible:ring-offset-2 focus-visible:ring-offset-ivory lg:self-auto"
             >
               <span aria-hidden="true">←</span>
-              <span>Вернуться в Creative Lab</span>
+              <span>NOIR Creative Lab</span>
             </Link>
           </div>
 
-          {/* Быстрое переключение между финальными версиями 01 и 05 */}
           <nav
             aria-label="Переключение концепций лаборатории"
-            className="mt-8 grid grid-cols-1 gap-3 sm:grid-cols-2"
+            className={`mt-8 grid grid-cols-1 gap-3 sm:grid-cols-2 ${
+              isFinalist ? "lg:grid-cols-3" : "lg:grid-cols-5"
+            }`}
           >
-            {LAB_VARIANTS.map((variant) => {
+            {navVariants.map((variant) => {
               const isCurrent = variant.slug === currentSlug;
               return (
                 <Link
@@ -226,7 +266,7 @@ export function DemoMenuSection({ currentSlug, menuRef }: DemoMenuSectionProps) 
           </nav>
 
           <div className="mt-10 flex flex-col justify-between gap-3 text-[11px] uppercase tracking-[0.16em] text-espresso/62 sm:flex-row">
-            <span>NOIR COFFEE · Edition 02 · Creative Motion Laboratory</span>
+            <span>NOIR COFFEE · Edition 02 · Creative Lab: Finalists</span>
             <span>08:00 — 22:00 · Свежая обжарка · Ручная экстракция</span>
           </div>
         </div>

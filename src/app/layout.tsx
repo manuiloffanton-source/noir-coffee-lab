@@ -30,11 +30,11 @@ export const metadata: Metadata = {
     template: "%s · noir. Creative Lab",
   },
   description:
-    "NOIR COFFEE Edition 02 — две финальные концепции переходов при прокрутке: 01 Cinematic Expansion и 05 Living Editorial.",
+    "NOIR COFFEE Creative Lab: Finalists — три финальные концепции переходов при прокрутке: Cinematic Luxury, Editorial Motion и NOIR Signature.",
   openGraph: {
-    title: "noir. — Creative Motion Laboratory",
+    title: "noir. — Creative Lab: Finalists",
     description:
-      "Две финальные концепции переходов при прокрутке на базе утверждённого первого экрана NOIR COFFEE Edition 02.",
+      "Три финальные концепции переходов на базе утверждённого первого экрана NOIR COFFEE Edition 02.",
     locale: "ru_RU",
     type: "website",
   },
