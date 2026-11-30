@@ -1,0 +1,367 @@
+@import "tailwindcss";
+
+@theme inline {
+  /* === Цветовая палитра NOIR === */
+  --color-ivory: #F4F0E7;
+  --color-sand: #DFD5C5;
+  --color-mocha: #92745B;
+  --color-mocha-ink: #6B513D;
+  --color-espresso: #34231C;
+  --color-noir: #141311;
+
+  /* === Типографика === */
+  --font-serif: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
+  --font-sans: var(--font-manrope), "Manrope", -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+:root {
+  /* Цветовые токены */
+  --bg-ivory: #F4F0E7;
+  --bg-sand: #DFD5C5;
+  --accent-mocha: #92745B;
+  --accent-mocha-ink: #6B513D;
+  --ink-espresso: #34231C;
+  --ink-noir: #141311;
+  --hairline: rgba(52, 35, 28, 0.12);
+  --hairline-strong: rgba(52, 35, 28, 0.18);
+
+  /* Размеры и отступы */
+  --header-h-mobile: 56px;
+  --header-h-desktop: 80px;
+  --radius-control: 2px;
+  --line-hairline: 1px;
+
+  /* Единые Motion-токены NOIR */
+  --ease-noir: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-noir-in: cubic-bezier(0.64, 0, 0.78, 0);
+  --duration-fast: 240ms;
+  --duration-base: 420ms;
+  --duration-reveal: 860ms;
+  --duration-photo: 960ms;
+}
+
+html {
+  background-color: var(--bg-ivory);
+  color: var(--ink-noir);
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  position: relative;
+  background-color: var(--bg-ivory);
+  background-image: radial-gradient(
+    ellipse 85% 65% at 62% 8%,
+    rgba(223, 213, 197, 0.34) 0%,
+    rgba(244, 240, 231, 0) 68%
+  );
+  color: var(--ink-noir);
+  font-family: var(--font-sans);
+  overflow-x: clip;
+  min-height: 100svh;
+}
+
+/* Деликатная текстура натуральной хлопковой бумаги */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0.024;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
+}
+
+::selection {
+  background-color: var(--ink-espresso);
+  color: var(--bg-ivory);
+}
+
+/* === Адаптивная высота сцены первого экрана (стабильная в iOS Safari без обрезки на малых смартфонах) === */
+.hero-shell {
+  min-height: 100svh;
+}
+
+@supports (min-height: 100dvh) {
+  .hero-shell {
+    min-height: 100dvh;
+  }
+}
+
+@media (min-width: 1024px) {
+  .hero-shell {
+    height: 100svh;
+    min-height: 680px;
+  }
+}
+
+/* === Стартовая маска полноэкранного фото-слоя до гидратации (исключает CLS и мигание) === */
+.cinema-media-stage {
+  clip-path: inset(178px 0px 148px 0px);
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  .cinema-media-stage {
+    clip-path: inset(226px 48px 176px 48px);
+  }
+}
+
+@media (min-width: 1024px) {
+  .cinema-media-stage {
+    clip-path: inset(80px 0px 0px 45%);
+  }
+}
+
+/* На desktop стартовая центровка изображения внутри правой 55% колонки до запуска JS */
+.cinema-media-inner {
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+@media (min-width: 1024px) {
+  .cinema-media-inner {
+    transform: translate3d(22.5%, 40px, 0) scale(0.92);
+  }
+}
+
+/* will-change применяется только на время активной прокрутки сцены */
+.is-animating-cinema {
+  will-change: transform, clip-path, opacity;
+}
+
+/* === Фирменная система появления NOIR (единоразовая, не блокирует LCP и клики) === */
+@keyframes noirLineReveal {
+  0% {
+    opacity: 0;
+    transform: translateY(105%);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes noirFadeRise {
+  0% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Для главного LCP-изображения сохраняем opacity >= 0.96 с первого кадра,
+   чтобы не задерживать метрику LCP, оставляя мягкий масштабный вход */
+@keyframes noirPhotoScaleIn {
+  0% {
+    opacity: 0.96;
+    transform: scale(1.028);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes noirNavFade {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+@layer components {
+  .noir-mask {
+    display: block;
+    overflow: hidden;
+    padding-bottom: 0.1em;
+    margin-bottom: -0.1em;
+  }
+
+  .noir-reveal-line {
+    display: block;
+    opacity: 0;
+    animation: noirLineReveal var(--duration-reveal) var(--ease-noir) forwards;
+  }
+}
+
+.noir-reveal-line-1 {
+  animation-delay: 60ms;
+}
+
+.noir-reveal-line-2 {
+  animation-delay: 170ms;
+}
+
+.noir-fade {
+  opacity: 0;
+  animation: noirFadeRise 740ms var(--ease-noir) forwards;
+}
+
+.noir-fade-eyebrow {
+  animation-delay: 30ms;
+}
+
+.noir-fade-subtitle {
+  animation-delay: 250ms;
+}
+
+.noir-fade-cta {
+  animation-delay: 340ms;
+}
+
+.noir-fade-footer {
+  animation-delay: 420ms;
+}
+
+.noir-photo-reveal {
+  animation: noirPhotoScaleIn var(--duration-photo) var(--ease-noir) both;
+}
+
+.noir-header-fade {
+  animation: noirNavFade 520ms var(--ease-noir) both;
+}
+
+/* === Навигация Desktop — фирменная точка noir. как hover/active индикатор === */
+.noir-nav-link {
+  position: relative;
+}
+
+.noir-nav-link::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -7px;
+  width: 4px;
+  height: 4px;
+  border-radius: 9999px;
+  background-color: var(--accent-mocha);
+  opacity: 0;
+  transform: translateX(-50%) scale(0.4);
+  transition:
+    opacity var(--duration-fast) var(--ease-noir),
+    transform var(--duration-base) var(--ease-noir);
+}
+
+.noir-nav-link:hover::after,
+.noir-nav-link:focus-visible::after,
+.noir-nav-link[data-active="true"]::after {
+  opacity: 1;
+  transform: translateX(-50%) scale(1);
+}
+
+/* === Авторская кнопка NOIR — спокойное заполнение Espresso и скольжение стрелки === */
+.noir-cta {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: var(--radius-control);
+  transition:
+    transform var(--duration-fast) var(--ease-noir),
+    color var(--duration-base) var(--ease-noir);
+}
+
+.noir-cta::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-color: var(--ink-espresso);
+  transform: translateX(-101%);
+  transition: transform 480ms var(--ease-noir);
+}
+
+.noir-cta:hover::before,
+.noir-cta:focus-visible::before {
+  transform: translateX(0);
+}
+
+.noir-cta:active {
+  transform: scale(0.985);
+}
+
+/* === Полноэкранное мобильное меню — плавная шторка и построчное раскрытие === */
+.mobile-drawer {
+  clip-path: inset(0 0 100% 0);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    clip-path 380ms var(--ease-noir),
+    opacity 260ms var(--ease-noir),
+    visibility 0ms linear 380ms;
+}
+
+.mobile-drawer[data-open="true"] {
+  clip-path: inset(0 0 0 0);
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transition:
+    clip-path 420ms var(--ease-noir),
+    opacity 280ms var(--ease-noir),
+    visibility 0ms linear 0ms;
+}
+
+.mobile-drawer-item {
+  transform: translateY(108%);
+  opacity: 0;
+  transition:
+    transform 240ms var(--ease-noir-in),
+    opacity 180ms ease-out;
+}
+
+.mobile-drawer[data-open="true"] .mobile-drawer-item {
+  transform: translateY(0);
+  opacity: 1;
+  transition:
+    transform 460ms var(--ease-noir),
+    opacity 360ms var(--ease-noir);
+}
+
+.mobile-drawer-meta {
+  transform: translateY(10px);
+  opacity: 0;
+  transition:
+    transform 220ms ease-out,
+    opacity 180ms ease-out;
+}
+
+.mobile-drawer[data-open="true"] .mobile-drawer-meta {
+  transform: translateY(0);
+  opacity: 1;
+  transition:
+    transform 440ms var(--ease-noir) 190ms,
+    opacity 360ms var(--ease-noir) 190ms;
+}
+
+/* === Учёт prefers-reduced-motion === */
+@media (prefers-reduced-motion: reduce) {
+  .noir-reveal-line,
+  .noir-fade,
+  .noir-photo-reveal,
+  .noir-header-fade {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .noir-nav-link::after,
+  .noir-cta,
+  .noir-cta::before,
+  .mobile-drawer,
+  .mobile-drawer-item,
+  .mobile-drawer-meta {
+    transition: none !important;
+  }
+
+  .mobile-drawer[data-open="true"] {
+    clip-path: none;
+  }
+}
